@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-primary: #ffffff;
+  --text-primary: #1a1a1a;
+  --cyber-green: #008f11;
+  --cyber-red: #d32f2f;
+  --cyber-blue: #0288d1;
+  --border-alpha: 0.1;
+  --terminal-bg: #ffffff;
+  --accent-glow: rgba(0, 143, 17, 0.1);
+}
+
+.dark {
+  --bg-primary: #050505;
+  --text-primary: #e0e0e0;
+  --cyber-green: #00ff41;
+  --cyber-red: #ff3131;
+  --cyber-blue: #00d2ff;
+  --border-alpha: 0.3;
+  --terminal-bg: rgba(0, 0, 0, 0.6);
+  --accent-glow: rgba(0, 255, 65, 0.3);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    @apply font-sans tracking-tight transition-colors duration-300;
+  }
+}
+
+.text-cyber-green { color: var(--cyber-green); }
+.text-cyber-red { color: var(--cyber-red); }
+.text-cyber-blue { color: var(--cyber-blue); }
+.bg-cyber-green { background-color: var(--cyber-green); }
+.bg-cyber-red { background-color: var(--cyber-red); }
+.border-cyber-green { border-color: var(--cyber-green); }
+.border-cyber-red { border-color: var(--cyber-red); }
+
+.glow-green {
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px rgba(211, 47, 47, 0.2);
+}
+
+.terminal-border {
+  border: 1px solid var(--cyber-green);
+  border-color: rgba(from var(--cyber-green) r g b / var(--border-alpha));
+}
+
+.scan-line {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(from var(--cyber-green) r g b / 0.05) 50%,
+    transparent 100%
+  );
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
